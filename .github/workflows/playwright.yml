@@ -1,0 +1,26 @@
+name: CI Auto Test
+
+on:
+  push:
+    branches: [ master ]
+
+jobs:
+  essential:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pull code VM
+        uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.10"
+
+      - name: Dependency Install
+        run: |
+          pip install -r requirements.txt
+          playwright install --with-deps
+
+      - name: Bash Code
+        run: pytest
